@@ -1,0 +1,21 @@
+///////////////////////////////
+// CORE / PRINT / FRAGMENTATION
+///////////////////////////////
+
+
+@use "../mixins/" as mixins;
+
+
+.dcf-break-before-page\@print {
+  break-before: page;
+}
+
+
+.dcf-break-after-page\@print {
+  break-after: page;
+}
+
+
+.dcf-break-inside-avoid\@print {
+  break-inside: avoid-page;
+}
