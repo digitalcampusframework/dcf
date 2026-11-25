@@ -1,0 +1,9 @@
+/////////////////////////
+// CORE / PRINT / BUTTONS
+/////////////////////////
+
+
+.dcf-main .dcf-btn,
+.dcf-input-switch input[type=radio]:checked + label {
+  border-color: #000 !important;
+}
