@@ -28,8 +28,23 @@ abbr[title]:after {
 
 
 // Forms
-input[type="submit"] {
-  display: none;
+:is(
+  button[type="reset"],
+  button[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="submit"]
+) {
+  display: none !important;
+}
+
+
+:is(
+  input:not([type="hidden"]),
+  select,
+  textarea
+) {
+  border-color: #999;
 }
 
 
