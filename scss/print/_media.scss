@@ -1,0 +1,23 @@
+///////////////////////
+// CORE / PRINT / MEDIA
+///////////////////////
+
+
+:is(img, svg, video) {
+  max-inline-size: 100% !important;
+}
+
+
+img {
+  block-size: auto;
+}
+
+
+figure {
+  break-inside: avoid-page;
+}
+
+
+figcaption {
+  break-before: avoid-page;
+}
