@@ -25,11 +25,10 @@ abbr[title]:after {
 
 // Do not let elements extend to the edge of the page when printed
 .dcf-bleed {
-  left: initial;
+  inline-size: auto;
+  inset: auto;
   margin-inline: 0;
   position: static;
-  right: initial;
-  width: auto;
 }
 
 
