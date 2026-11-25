@@ -1,0 +1,69 @@
+////////////////////////////
+// CORE / PRINT / COMPONENTS
+////////////////////////////
+
+
+.dcf-main a[href] {
+  text-decoration: underline;
+}
+
+
+.dcf-main a[href]:not(
+  [href=""],
+  [href^="#"],
+  [href^="javascript:" i],
+  [href^="mailto:" i],
+  [href^="tel:" i]
+)::after {
+  content: " (" attr(href) ")";
+  font-size: 80%;
+  overflow-wrap: anywhere;
+}
+
+
+.dcf-breadcrumbs ol {
+  overflow: visible;
+  flex-wrap: wrap;
+  padding-inline-start: 0;
+}
+
+
+.dcf-main .dcf-btn,
+.dcf-input-switch input[type=radio]:checked + label {
+  border-color: #000 !important;
+}
+
+
+// Show tabs content when printed
+.dcf-tabs-panel[hidden] {
+  display: block !important;
+}
+
+
+
+:where(
+  :not(
+    .dcf-print-preserve-color,
+    .dcf-print-preserve-color *
+  )
+),
+:where(
+  :not(
+    .dcf-print-preserve-color,
+    .dcf-print-preserve-color *
+  )
+)::before,
+:where(
+  :not(
+    .dcf-print-preserve-color,
+    .dcf-print-preserve-color *
+  )
+)::after {
+  color: #000 !important;
+  background: none !important;
+}
+
+
+.dcf-print-preserve-color {
+  print-color-adjust: exact;
+}

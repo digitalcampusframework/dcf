@@ -1,0 +1,75 @@
+//////////////////////////
+// CORE / PRINT / ELEMENTS
+//////////////////////////
+
+
+:is(pre, blockquote) {
+  break-inside: avoid-page;
+  border: 1px solid #999;
+}
+
+
+// Abbreviations
+abbr[title]:after {
+  content: " (" attr(title) ")";
+}
+
+
+// Headings
+:is(h1, h2, h3, h4, h5, h6, p, li) {
+  orphans: 3;
+  widows: 3;
+}
+
+
+:is(h1, h2, h3, h4, h5, h6) {
+  break-after: avoid-page;
+}
+
+
+// Forms
+input[type="submit"] {
+  display: none;
+}
+
+
+// Media
+:is(img, svg, video) {
+  max-inline-size: 100% !important;
+}
+
+
+img {
+  block-size: auto;
+}
+
+
+figure {
+  break-inside: avoid-page;
+}
+
+
+figcaption {
+  break-before: avoid-page;
+}
+
+
+// Tables
+thead {
+  display: table-header-group;
+}
+
+
+tfoot {
+  display: table-footer-group;
+}
+
+
+tr {
+  break-inside: avoid-page;
+}
+
+
+:is(th, td) {
+  overflow-wrap: anywhere;
+}

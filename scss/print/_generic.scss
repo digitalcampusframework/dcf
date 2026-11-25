@@ -1,0 +1,26 @@
+/////////////////////////
+// CORE / PRINT / GENERIC
+/////////////////////////
+
+
+@use "../variables/" as var;
+
+
+// Define page margins
+@page {
+  margin: var.$margin-top-print-page var.$margin-right-print-page var.$margin-bottom-print-page var.$margin-left-print-page;
+}
+
+
+// Set font-size for print
+:root {
+  font-size: var.$font-size-print;
+}
+
+
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}

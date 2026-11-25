@@ -1,0 +1,18 @@
+/////////////////////////
+// CORE / PRINT / OBJECTS
+/////////////////////////
+
+
+// Do not let elements extend to the edge of the page when printed
+.dcf-bleed {
+  inline-size: auto;
+  inset: auto;
+  margin-inline: 0;
+  position: static;
+}
+
+
+// Remove page wrapper padding
+.dcf-wrapper {
+  padding-inline: 0;
+}

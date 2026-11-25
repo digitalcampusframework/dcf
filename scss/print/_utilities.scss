@@ -1,0 +1,60 @@
+///////////////////////////
+// CORE / PRINT / UTILITIES
+///////////////////////////
+
+
+// Hide when printed
+.dcf-d-none\@print {
+  display: none !important;
+}
+
+
+// Block
+.dcf-d-block\@print {
+  display: block !important;
+}
+
+
+// Flex
+.dcf-d-flex\@print {
+  display: flex !important;
+}
+
+
+// Grid
+.dcf-d-grid\@print {
+  display: grid !important;
+}
+
+
+// Display Flexbox and CSS Grid items as blocks when printed
+.dcf-main .dcf-d-flex,
+.dcf-main .dcf-d-grid,
+.dcf-main [class*=' dcf-grid'],
+.dcf-main [class^='dcf-grid'] {
+  display: block !important;
+}
+
+
+// Opt-out utility to hide link URL when printed
+.dcf-hide-url\@print::after {
+  content: none !important;
+}
+
+
+// Fragmentation
+.dcf-break-before-page\@print {
+  break-before: page;
+}
+
+
+.dcf-break-after-page\@print {
+  break-after: page;
+}
+
+
+.dcf-break-inside-avoid\@print {
+  break-inside: avoid-page;
+}
+
+
