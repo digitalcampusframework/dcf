@@ -12,6 +12,17 @@
 }
 
 
+abbr[title]:after {
+  content: " (" attr(title) ")";
+}
+
+
+:is(pre, blockquote) {
+  break-inside: avoid-page;
+  border: 1px solid #999;
+}
+
+
 // Do not let elements extend to the edge of the page when printed
 .dcf-bleed {
   left: initial;
