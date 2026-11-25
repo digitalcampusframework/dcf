@@ -8,5 +8,23 @@
 
 // Hide when printed
 .dcf-d-none\@print {
-  @include mixins.d-none;
+  display: none !important;
+}
+
+
+// Block
+.dcf-d-block\@print {
+  display: block !important;
+}
+
+
+// Flex
+.dcf-d-flex\@print {
+  display: flex !important;
+}
+
+
+// Grid
+.dcf-d-grid\@print {
+  display: grid !important;
 }
