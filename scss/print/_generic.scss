@@ -18,9 +18,34 @@
 }
 
 
+// Remove shadows
 *,
 *::before,
 *::after {
   box-shadow: none !important;
   text-shadow: none !important;
+}
+
+
+// Remove most color
+:where(
+  :not(
+    .dcf-print-preserve-color,
+    .dcf-print-preserve-color *
+  )
+),
+:where(
+  :not(
+    .dcf-print-preserve-color,
+    .dcf-print-preserve-color *
+  )
+)::before,
+:where(
+  :not(
+    .dcf-print-preserve-color,
+    .dcf-print-preserve-color *
+  )
+)::after {
+  color: #000 !important;
+  background: none !important;
 }

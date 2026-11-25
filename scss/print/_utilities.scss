@@ -36,12 +36,6 @@
 }
 
 
-// Opt-out utility to hide link URL when printed
-.dcf-hide-url\@print::after {
-  content: none !important;
-}
-
-
 // Fragmentation
 .dcf-break-before-page\@print {
   break-before: page;
@@ -58,3 +52,19 @@
 }
 
 
+// Overflow
+.dcf-overflow-visible\@print {
+  overflow: visible;
+}
+
+
+// Opt-out utility to hide link URL when printed
+.dcf-hide-url\@print::after {
+  content: none !important;
+}
+
+
+// Preserve color
+.dcf-print-preserve-color {
+  print-color-adjust: exact;
+}

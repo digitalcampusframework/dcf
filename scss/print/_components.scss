@@ -38,32 +38,3 @@
 .dcf-tabs-panel[hidden] {
   display: block !important;
 }
-
-
-
-:where(
-  :not(
-    .dcf-print-preserve-color,
-    .dcf-print-preserve-color *
-  )
-),
-:where(
-  :not(
-    .dcf-print-preserve-color,
-    .dcf-print-preserve-color *
-  )
-)::before,
-:where(
-  :not(
-    .dcf-print-preserve-color,
-    .dcf-print-preserve-color *
-  )
-)::after {
-  color: #000 !important;
-  background: none !important;
-}
-
-
-.dcf-print-preserve-color {
-  print-color-adjust: exact;
-}
