@@ -62,6 +62,29 @@
 }
 
 
+// Figcaption toggles
+
+// Hide figcaption toggle buttons
+.dcf-btn-toggle-figcaption,
+.dcf-main .dcf-d-flex.dcf-btn-toggle-figcaption {
+  display: none !important;
+}
+
+
+.dcf-figcaption {
+  block-size: auto !important;
+  clip-path: none !important;
+  display: block !important;
+  inset: auto !important;
+  max-block-size: none !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  position: static !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+
 // Slideshows
 
 .dcf-slideshow {
