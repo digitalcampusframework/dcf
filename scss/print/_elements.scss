@@ -15,13 +15,14 @@ abbr[title]:after {
 }
 
 
-// Headings
+// Headings and text
 :is(h1, h2, h3, h4, h5, h6, p, li) {
   orphans: 3;
   widows: 3;
 }
 
 
+// Headings
 :is(h1, h2, h3, h4, h5, h6) {
   break-after: avoid-page;
 }
@@ -64,6 +65,16 @@ summary::-webkit-details-marker {
   textarea
 ) {
   border-color: #999;
+}
+
+
+fieldset {
+  min-inline-size: 0;
+}
+
+
+legend {
+  break-after: avoid-page;
 }
 
 

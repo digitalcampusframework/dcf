@@ -34,13 +34,43 @@
 }
 
 
-// Hide tab controls when printed
+// Collapsible fieldsets
+
+// Restore styles that are removed from closed collapsible fieldsets
+.dcf-collapsible-fieldset {
+  border: 1px solid #999;
+  border-radius: 3px;
+  margin-bottom: 1em;
+  padding-block: 1em;
+}
+
+
+// Show collapsible fieldset contents
+.dcf-collapsible-fieldset-contents {
+  block-size: auto !important;
+  display: block !important;
+  max-block-size: none !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  visibility: visible !important;
+}
+
+
+// Hide collapsible fieldset toggle button
+.dcf-btn-collapsible-fieldset-toggle {
+  display: none !important;
+}
+
+
+// Tabs
+
+// Hide tab controls
 .dcf-tabs [role="tablist"] {
   display: none !important;
 }
 
 
-// Show tabs content when printed
+// Show tabs content
 .dcf-tabs-panel[hidden] {
   display: block !important;
 }
