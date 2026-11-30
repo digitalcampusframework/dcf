@@ -27,6 +27,25 @@ abbr[title]:after {
 }
 
 
+// Details & summary
+details::details-content {
+  block-size: auto !important;
+  content-visibility: visible !important;
+  overflow: visible !important;
+}
+
+
+summary {
+  break-after: avoid-page;
+  list-style: none;
+}
+
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+
 // Forms
 :is(
   button[type="reset"],
