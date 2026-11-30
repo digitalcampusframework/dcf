@@ -3,11 +3,13 @@
 ////////////////////////////
 
 
+// Add underlines to links
 .dcf-main a[href] {
   text-decoration: underline;
 }
 
 
+// Add URLs after each link
 .dcf-main a[href]:not(
   [href=""],
   [href^="#"],
@@ -21,16 +23,18 @@
 }
 
 
+// Buttons
+.dcf-main .dcf-btn,
+.dcf-input-switch input[type=radio]:checked + label {
+  border-color: #000 !important;
+}
+
+
+// Breadcrumbs
 .dcf-breadcrumbs ol {
   overflow: visible;
   flex-wrap: wrap;
   padding-inline-start: 0;
-}
-
-
-.dcf-main .dcf-btn,
-.dcf-input-switch input[type=radio]:checked + label {
-  border-color: #000 !important;
 }
 
 
