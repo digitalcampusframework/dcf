@@ -3,6 +3,21 @@
 //////////////////////////
 
 
+// Remove scroll lock when a dialog is open…
+html,
+body {
+  block-size: auto !important;
+  overflow: visible !important;
+}
+
+
+// …and hide dialogs
+dialog,
+dialog::backdrop {
+  display: none !important;
+}
+
+
 :is(pre, blockquote) {
   break-inside: avoid-page;
   border: 1px solid #999;
