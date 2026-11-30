@@ -89,8 +89,14 @@
 }
 
 
-// Slideshows
+// Notices
+.dcf-notice {
+  border: 1px solid #999;
+  break-inside: avoid-page;
+}
 
+
+// Slideshows
 .dcf-slideshow {
   block-size: auto !important;
   display: block !important;
