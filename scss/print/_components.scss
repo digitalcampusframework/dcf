@@ -62,6 +62,42 @@
 }
 
 
+// Slideshows
+
+.dcf-slideshow {
+  block-size: auto !important;
+  display: block !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+
+
+// Show each slideshow slide
+.dcf-slide {
+  break-inside: avoid-page;
+  display: block !important;
+  inline-size: auto !important;
+  inset: auto !important;
+  margin-bottom: 1em;
+  opacity: 1 !important;
+  position: static !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+
+// Remove slideshow controls clip-path
+.dcf-slideshow .dcf-slide-deck {
+  clip-path: none !important;
+}
+
+
+// Hide slideshow controls
+.dcf-slideshow-controls {
+  display: none !important;
+}
+
+
 // Tabs
 
 // Hide tab controls
