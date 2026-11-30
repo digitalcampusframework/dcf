@@ -14,6 +14,7 @@ export default class DCFCollapsibleFieldsets {
     innerDivElement = null;
 
     legendButtonClassList = [
+        'dcf-btn-collapsible-fieldset-toggle',
         'dcf-btn',
         'dcf-btn-tertiary',
         'dcf-d-inline-block',
@@ -28,7 +29,9 @@ export default class DCFCollapsibleFieldsets {
 
     legendButtonInnerHTMLOff = '+';
 
-    fieldsetContentsClassList = [];
+    fieldsetContentsClassList = [
+        'dcf-collapsible-fieldset-contents',
+    ];
 
     fieldsetContentsClassListOn = [
         'dcf-h-auto',
