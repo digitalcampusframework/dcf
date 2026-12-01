@@ -9,11 +9,13 @@ window.addEventListener('beforeprint', () => {
 
     // Prevent subsequent beforeprint events from overwriting
     // the original state of the disclosure elements.
-    if (closedDetails.length) return;
+    if (closedDetails.length) {
+        return;
+    }
 
     // Collect all currently closed disclosure elements.
     closedDetails = Array.from(
-        document.querySelectorAll('details:not([open])')
+        document.querySelectorAll('details:not([open])'),
     );
 
     // Open each closed disclosure element to expose
