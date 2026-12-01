@@ -3,7 +3,9 @@
 /////////////////////////
 
 
-// Do not let elements extend to the edge of the page when printed
+// Neutralize edge-to-edge bleed positioning, width and inline margins
+// so content remains within the printable area rather than extending
+// beyond the page margins.
 .dcf-bleed {
   inline-size: auto;
   inset: auto;
@@ -12,7 +14,8 @@
 }
 
 
-// Remove page wrapper padding
+// Remove the screen-specific horizontal wrapper padding because the
+// @page rule already establishes the printed page margins.
 .dcf-wrapper {
   padding-inline: 0;
 }

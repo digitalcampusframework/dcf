@@ -3,31 +3,36 @@
 ///////////////////////////
 
 
-// Hide when printed
+// Hide content specifically in print, such as interactive controls
+// or decorative elements that have no useful printed equivalent.
 .dcf-d-none\@print {
   display: none !important;
 }
 
 
-// Block
+// Request block layout in print to stack content in normal flow.
 .dcf-d-block\@print {
   display: block !important;
 }
 
 
-// Flex
+// Request flex layout in print for components that benefit from
+// retaining flexible alignment or distribution.
 .dcf-d-flex\@print {
   display: flex !important;
 }
 
 
-// Grid
+// Request grid layout in print for components that benefit from
+// retaining their row and column structure.
 .dcf-d-grid\@print {
   display: grid !important;
 }
 
 
-// Display Flexbox and CSS Grid items as blocks when printed
+// Default main-content flex and grid layouts to block layout to reduce
+// fragmentation problems across printed pages. These important rules
+// can also override less-specific print display utilities.
 .dcf-main .dcf-d-flex,
 .dcf-main .dcf-d-grid,
 .dcf-main [class*=' dcf-grid'],
@@ -37,34 +42,45 @@
 
 
 // Fragmentation
+
+// Force a page break immediately before an element to start it
+// on a new printed page.
 .dcf-break-before-page\@print {
   break-before: page;
 }
 
 
+// Force a page break immediately after an element so subsequent
+// content starts on a new printed page.
 .dcf-break-after-page\@print {
   break-after: page;
 }
 
 
+// Discourage page breaks within an element when possible. Intended
+// for compact content that benefits from remaining together.
 .dcf-break-inside-avoid\@print {
   break-inside: avoid-page;
 }
 
 
-// Overflow
+// Request visible overflow to expose content that might otherwise
+// be clipped by screen-specific overflow restrictions.
 .dcf-overflow-visible\@print {
   overflow: visible;
 }
 
 
-// Opt-out utility to hide link URL when printed
+// Suppress the generated URL annotation for links whose destinations
+// are redundant or unsuitable for the printed document.
 .dcf-hide-url\@print::after {
   content: none !important;
 }
 
 
-// Preserve color
+// Request exact color reproduction for content excluded from the
+// generic monochrome reset. Browser and user print settings may
+// still override this request.
 .dcf-print-preserve-color {
   print-color-adjust: exact;
 }

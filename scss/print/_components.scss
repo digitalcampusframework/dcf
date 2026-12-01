@@ -3,13 +3,17 @@
 ////////////////////////////
 
 
-// Add underlines to links
+// Underline hyperlinks so they remain distinguishable from surrounding text
+// when the generic print reset removes their screen colors.
 .dcf-main a[href] {
   text-decoration: underline;
 }
 
 
-// Add URLs after each link
+// Append link destinations so readers can locate linked resources on paper.
+// Exclude empty URLs, fragment links, JavaScript actions, email addresses
+// and telephone numbers. Match URI schemes without regard to ASCII case.
+// Use smaller text and allow long URLs to wrap within the printable area.
 .dcf-main a[href]:not(
   [href=""],
   [href^="#"],
@@ -23,14 +27,16 @@
 }
 
 
-// Buttons
+// Preserve visible borders on buttons and checked switch labels after
+// background colors are removed by the generic print reset.
 .dcf-main .dcf-btn,
 .dcf-input-switch input[type=radio]:checked + label {
   border-color: #000 !important;
 }
 
 
-// Breadcrumbs
+// Allow breadcrumb trails to wrap instead of clipping or scrolling
+// horizontally. Remove list indentation to align with the printed content.
 .dcf-breadcrumbs ol {
   overflow: visible;
   flex-wrap: wrap;
@@ -40,7 +46,8 @@
 
 // Collapsible fieldsets
 
-// Restore styles that are removed from closed collapsible fieldsets
+// Restore the border, corner radius, spacing and padding of collapsible
+// fieldsets, including those that were closed before printing.
 .dcf-collapsible-fieldset {
   border: 1px solid #999;
   border-radius: 3px;
@@ -49,7 +56,8 @@
 }
 
 
-// Show collapsible fieldset contents
+// Expose collapsed fieldset contents by overriding hidden display states,
+// height restrictions, clipping, opacity and visibility.
 .dcf-collapsible-fieldset-contents {
   block-size: auto !important;
   display: block !important;
@@ -60,7 +68,8 @@
 }
 
 
-// Hide collapsible fieldset toggle button
+// Hide the fieldset toggle because its contents are expanded for print
+// and the control cannot be operated on paper.
 .dcf-btn-collapsible-fieldset-toggle {
   display: none !important;
 }
@@ -68,13 +77,17 @@
 
 // Figcaption toggles
 
-// Hide figcaption toggle buttons
+// Hide caption toggle controls, including those with a flex display
+// utility that would otherwise compete with the print display reset.
 .dcf-btn-toggle-figcaption,
 .dcf-main .dcf-d-flex.dcf-btn-toggle-figcaption {
   display: none !important;
 }
 
 
+// Expose captions regardless of their interactive state. Remove clipping,
+// height restrictions, offsets and transforms, and return captions to
+// normal document flow so their full text can be printed.
 .dcf-figcaption {
   block-size: auto !important;
   clip-path: none !important;
@@ -89,7 +102,8 @@
 }
 
 
-// Notices
+// Preserve notices as readable, bordered content after backgrounds are
+// removed. Discourage page breaks within a notice when it fits on one page.
 .dcf-notice {
   border: 1px solid #999;
   break-inside: avoid-page;
@@ -97,16 +111,18 @@
 
 
 // Slideshows
-// Reset the slideshow container to allow natural pagination.
+
+// Remove slideshow size containment and overflow clipping so the printed
+// slide sequence can participate in normal layout and pagination.
 .dcf-slideshow.dcf-slideshow-initialized {
   container-type: normal;
   overflow: visible !important;
 }
 
 
-// Reset the slide deck to a linear layout, remove the
-// clipping for slideshow controls and reset the horizontal
-// offset applied by multi-view slideshow JavaScript.
+// Convert the slide deck from its interactive grid or flex layout to a
+// linear block layout. Remove the cutout reserved for controls and reset
+// the inline horizontal offset applied by multi-view slideshow JavaScript.
 .dcf-slideshow.dcf-slideshow-initialized .dcf-slide-deck {
   block-size: auto !important;
   clip-path: none !important;
@@ -115,8 +131,9 @@
 }
 
 
-// Display all slides in the normal document flow,
-// regardless of their active or inactive state.
+// Display every slide regardless of its active state. Disable animations
+// and transitions, restore opacity, remove size and overflow restrictions,
+// and add spacing between slides. Discourage breaks within individual slides.
 .dcf-slideshow.dcf-slideshow-initialized .dcf-slide {
   animation: none !important;
   block-size: auto !important;
@@ -130,7 +147,9 @@
 }
 
 
-// Hide duplicate slides generated for infinite scrolling.
+// Hide cloned slides in initialized infinite slideshows. The slideshow
+// JavaScript marks originals with data-original="true"; clones lack that
+// attribute. Limit this rule to infinite slideshows to retain ordinary slides.
 .dcf-slideshow.dcf-slideshow-initialized[data-infinite="true" i]
   > .dcf-slide-deck
   > .dcf-slide:not([data-original="true"]) {
@@ -138,7 +157,8 @@
 }
 
 
-// Hide interactive slideshow controls.
+// Hide previous, next and playback controls because all original slides
+// are displayed sequentially and the controls have no printed function.
 .dcf-slideshow.dcf-slideshow-initialized .dcf-slideshow-controls {
   display: none !important;
 }
@@ -146,13 +166,15 @@
 
 // Tabs
 
-// Hide tab controls
+// Hide the tab list because printed panels are displayed together and
+// tab controls cannot be operated on paper.
 .dcf-tabs [role="tablist"] {
   display: none !important;
 }
 
 
-// Show tabs content
+// Override the hidden display state of inactive tab panels so their
+// contents are included in the printed document.
 .dcf-tabs-panel[hidden] {
   display: block !important;
 }
