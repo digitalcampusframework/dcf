@@ -97,36 +97,49 @@
 
 
 // Slideshows
-.dcf-slideshow {
-  block-size: auto !important;
-  display: block !important;
+// Reset the slideshow container to allow natural pagination.
+.dcf-slideshow.dcf-slideshow-initialized {
+  container-type: normal;
   overflow: visible !important;
-  transform: none !important;
 }
 
 
-// Show each slideshow slide
-.dcf-slide {
+// Reset the slide deck to a linear layout, remove the
+// clipping for slideshow controls and reset the horizontal
+// offset applied by multi-view slideshow JavaScript.
+.dcf-slideshow.dcf-slideshow-initialized .dcf-slide-deck {
+  block-size: auto !important;
+  clip-path: none !important;
+  display: block !important;
+  inset: auto !important;
+}
+
+
+// Display all slides in the normal document flow,
+// regardless of their active or inactive state.
+.dcf-slideshow.dcf-slideshow-initialized .dcf-slide {
+  animation: none !important;
+  block-size: auto !important;
   break-inside: avoid-page;
   display: block !important;
   inline-size: auto !important;
-  inset: auto !important;
-  margin-bottom: 1em;
+  margin-block-end: 1rem !important;
   opacity: 1 !important;
-  position: static !important;
-  transform: none !important;
-  visibility: visible !important;
+  overflow: visible !important;
+  transition: none !important;
 }
 
 
-// Remove slideshow controls clip-path
-.dcf-slideshow .dcf-slide-deck {
-  clip-path: none !important;
+// Hide duplicate slides generated for infinite scrolling.
+.dcf-slideshow.dcf-slideshow-initialized[data-infinite="true" i]
+  > .dcf-slide-deck
+  > .dcf-slide:not([data-original="true"]) {
+  display: none !important;
 }
 
 
-// Hide slideshow controls
-.dcf-slideshow-controls {
+// Hide interactive slideshow controls.
+.dcf-slideshow.dcf-slideshow-initialized .dcf-slideshow-controls {
   display: none !important;
 }
 
