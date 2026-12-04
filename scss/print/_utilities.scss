@@ -43,17 +43,33 @@
 
 // Fragmentation
 
-// Force a page break immediately before an element to start it
-// on a new printed page.
+// Force a page break before an element to begin its content on a new
+// printed page. Intended for major sections or deliberate page divisions.
 .dcf-break-before-page\@print {
   break-before: page;
 }
 
 
-// Force a page break immediately after an element so subsequent
-// content starts on a new printed page.
+// Force a page break after an element to separate its content from
+// subsequent content. Intended for deliberate page divisions.
 .dcf-break-after-page\@print {
   break-after: page;
+}
+
+
+// Discourage page breaks before an element when possible. Intended
+// for content that benefits from remaining with preceding content,
+// such as a figure following its introductory text.
+.dcf-break-before-avoid\@print {
+  break-before: avoid-page;
+}
+
+
+// Discourage page breaks after an element when possible. Intended
+// for content that benefits from remaining with subsequent content,
+// such as a heading preceding a related component.
+.dcf-break-after-avoid\@print {
+  break-after: avoid-page;
 }
 
 
@@ -61,6 +77,14 @@
 // for compact content that benefits from remaining together.
 .dcf-break-inside-avoid\@print {
   break-inside: avoid-page;
+}
+
+
+// Restore automatic page fragmentation within an element. Intended
+// to override break avoidance on components with unusually long content
+// that would otherwise introduce excessive whitespace.
+.dcf-break-inside-auto\@print {
+  break-inside: auto;
 }
 
 
