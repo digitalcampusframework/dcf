@@ -30,13 +30,16 @@
 }
 
 
-// Default main-content flex and grid layouts to block layout to reduce
-// fragmentation problems across printed pages. These important rules
-// can also override less-specific print display utilities.
-.dcf-main .dcf-d-flex,
-.dcf-main .dcf-d-grid,
-.dcf-main [class*=' dcf-grid'],
-.dcf-main [class^='dcf-grid'] {
+// Reset flexbox and grid layouts within the main content area to block
+// layouts to reduce cross-browser pagination and fragmentation issues.
+// Use zero specificity to allow print-specific display utilities and
+// component-level print styles to retain layouts where appropriate.
+:where(
+  .dcf-main .dcf-d-flex,
+  .dcf-main .dcf-d-grid,
+  .dcf-main [class*=' dcf-grid'],
+  .dcf-main [class^='dcf-grid']
+) {
   display: block !important;
 }
 
