@@ -44,6 +44,24 @@
 }
 
 
+// Blockquotes
+
+// Discourage page breaks within blockquote components to preserve
+// the relationship between the quotation and its attribution.
+.dcf-blockquote {
+  break-inside: avoid-page;
+}
+
+
+// Discourage page breaks before attributions so they remain with
+// their associated quotations. Also discourage breaks within
+// attributions that contain multiple lines or elements.
+.dcf-attribution {
+  break-before: avoid-page;
+  break-inside: avoid-page;
+}
+
+
 // Collapsible fieldsets
 
 // Restore the border, corner radius, spacing and padding of collapsible

@@ -50,6 +50,20 @@ abbr[title]:after {
 }
 
 
+// Discourage page breaks within quotations to preserve their context
+// and readability. Longer quotations may still span multiple pages.
+blockquote {
+  break-inside: avoid-page;
+}
+
+
+// Discourage page breaks before standalone citations so they remain
+// with the preceding quotation or referenced content when possible.
+blockquote + cite {
+  break-before: avoid-page;
+}
+
+
 // Details & summary
 
 // Expose native disclosure contents by overriding their size, overflow
