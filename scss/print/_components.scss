@@ -35,6 +35,17 @@
 }
 
 
+// Autoplay video
+
+// Hide the autoplay video play/pause toggle in print, where video
+// playback and its associated interactive controls serve no purpose.
+.dcf-btn-autoplay-video-toggle {
+  display: none !important;
+}
+
+
+// Breadcrumbs
+
 // Allow breadcrumb trails to wrap instead of clipping or scrolling
 // horizontally. Remove list indentation to align with the printed content.
 .dcf-breadcrumbs ol {
