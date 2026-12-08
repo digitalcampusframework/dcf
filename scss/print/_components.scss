@@ -128,6 +128,41 @@
 }
 
 
+// Notices
+
+// Retain visible notices in print so important announcements and
+// contextual information remain available to readers. Preserve the
+// grid layout to maintain icon and content alignment, remove visual
+// filters and discourage page breaks within individual notices.
+.dcf-notice:not([hidden]) {
+  break-inside: avoid-page;
+  display: grid !important;
+  filter: none;
+}
+
+
+// Return overlay notices to the normal document flow to prevent
+// them from obscuring other content or overlapping printed pages.
+.dcf-notice-overlay {
+  inset: auto;
+  position: static;
+}
+
+
+// Render notice icons in black to maintain visibility and contrast
+// when printed without the original notice background colors.
+.dcf-notice-icon svg path {
+  fill: #000;
+}
+
+
+// Hide the notice dismissal control, which serves no functional
+// purpose in a printed document.
+.dcf-notice-close {
+  display: none;
+}
+
+
 // Slideshows
 
 // Remove slideshow size containment and overflow clipping so the printed
