@@ -1,0 +1,57 @@
+/////////////////////////
+// CORE / PRINT / GENERIC
+/////////////////////////
+
+
+@use "../variables/" as var;
+
+
+// Set the printable page margins using the framework variables. Leave
+// paper size unspecified so the selected paper format remains available.
+@page {
+  margin: var.$margin-top-print-page var.$margin-right-print-page var.$margin-bottom-print-page var.$margin-left-print-page;
+}
+
+
+// Set the root font size from the print variable to establish the
+// print-specific basis for rem-based typography and spacing.
+:root {
+  font-size: var.$font-size-print;
+}
+
+
+// Remove box and text shadows from elements and their pseudo-elements
+// to reduce decorative ink use and improve printed text clarity.
+*,
+*::before,
+*::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+
+// Default to black text and transparent backgrounds to reduce ink use.
+// Exclude elements with the color-preservation utility, their descendants
+// and their pseudo-elements so meaningful colors can be retained. Use
+// :where() to keep the specificity of the exclusion selectors low.
+:where(
+  :not(
+    .dcf-print-preserve-color,
+    .dcf-print-preserve-color *
+  )
+),
+:where(
+  :not(
+    .dcf-print-preserve-color,
+    .dcf-print-preserve-color *
+  )
+)::before,
+:where(
+  :not(
+    .dcf-print-preserve-color,
+    .dcf-print-preserve-color *
+  )
+)::after {
+  color: #000 !important;
+  background: none !important;
+}

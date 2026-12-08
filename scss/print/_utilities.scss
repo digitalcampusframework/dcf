@@ -1,0 +1,113 @@
+///////////////////////////
+// CORE / PRINT / UTILITIES
+///////////////////////////
+
+
+// Hide content specifically in print, such as interactive controls
+// or decorative elements that have no useful printed equivalent.
+.dcf-d-none\@print {
+  display: none !important;
+}
+
+
+// Request block layout in print to stack content in normal flow.
+.dcf-d-block\@print {
+  display: block !important;
+}
+
+
+// Request flex layout in print for components that benefit from
+// retaining flexible alignment or distribution.
+.dcf-d-flex\@print {
+  display: flex !important;
+}
+
+
+// Request grid layout in print for components that benefit from
+// retaining their row and column structure.
+.dcf-d-grid\@print {
+  display: grid !important;
+}
+
+
+// Reset flexbox and grid layouts within the main content area to block
+// layouts to reduce cross-browser pagination and fragmentation issues.
+// Use zero specificity to allow print-specific display utilities and
+// component-level print styles to retain layouts where appropriate.
+:where(
+  .dcf-main .dcf-d-flex,
+  .dcf-main .dcf-d-grid,
+  .dcf-main [class*=' dcf-grid'],
+  .dcf-main [class^='dcf-grid']
+) {
+  display: block !important;
+}
+
+
+// Fragmentation
+
+// Force a page break before an element to begin its content on a new
+// printed page. Intended for major sections or deliberate page divisions.
+.dcf-break-before-page\@print {
+  break-before: page;
+}
+
+
+// Force a page break after an element to separate its content from
+// subsequent content. Intended for deliberate page divisions.
+.dcf-break-after-page\@print {
+  break-after: page;
+}
+
+
+// Discourage page breaks before an element when possible. Intended
+// for content that benefits from remaining with preceding content,
+// such as a figure following its introductory text.
+.dcf-break-before-avoid\@print {
+  break-before: avoid-page;
+}
+
+
+// Discourage page breaks after an element when possible. Intended
+// for content that benefits from remaining with subsequent content,
+// such as a heading preceding a related component.
+.dcf-break-after-avoid\@print {
+  break-after: avoid-page;
+}
+
+
+// Discourage page breaks within an element when possible. Intended
+// for compact content that benefits from remaining together.
+.dcf-break-inside-avoid\@print {
+  break-inside: avoid-page;
+}
+
+
+// Restore automatic page fragmentation within an element. Intended
+// to override break avoidance on components with unusually long content
+// that would otherwise introduce excessive whitespace.
+.dcf-break-inside-auto\@print {
+  break-inside: auto;
+}
+
+
+// Request visible overflow to expose content that might otherwise
+// be clipped by screen-specific overflow restrictions.
+.dcf-overflow-visible\@print {
+  overflow: visible;
+}
+
+
+// Suppress the generated URL annotation for links whose destinations
+// are redundant or unsuitable for the printed document.
+.dcf-hide-url\@print::after {
+  content: none !important;
+}
+
+
+// Request exact color reproduction for content excluded from the
+// generic monochrome reset. Browser and user print settings may
+// still override this request.
+.dcf-print-preserve-color {
+  print-color-adjust: exact;
+}

@@ -1,0 +1,190 @@
+//////////////////////////
+// CORE / PRINT / ELEMENTS
+//////////////////////////
+
+
+// Reset document height and overflow restrictions, including scroll lock
+// applied while a dialog is open, to allow normal page fragmentation.
+html,
+body {
+  block-size: auto !important;
+  overflow: visible !important;
+}
+
+
+// Hide dialogs and their backdrops so modal overlays do not obscure
+// underlying page content in the printed document.
+dialog,
+dialog::backdrop {
+  display: none !important;
+}
+
+
+// Give preformatted text and block quotations a visible boundary after
+// backgrounds are removed. Discourage splitting them across pages.
+:is(pre, blockquote) {
+  break-inside: avoid-page;
+  border: 1px solid #999;
+}
+
+
+// Append abbreviation expansions from title attributes so their meanings
+// remain available without hovering over the text.
+abbr[title]:after {
+  content: " (" attr(title) ")";
+}
+
+
+// Request at least three lines of text on either side of a page break
+// within headings, paragraphs and list items, where supported.
+:is(h1, h2, h3, h4, h5, h6, p, li) {
+  orphans: 3;
+  widows: 3;
+}
+
+
+// Discourage page breaks immediately after headings to keep them with
+// the content they introduce whenever possible.
+:is(h1, h2, h3, h4, h5, h6) {
+  break-after: avoid-page;
+}
+
+
+// Discourage page breaks within quotations to preserve their context
+// and readability. Longer quotations may still span multiple pages.
+blockquote {
+  break-inside: avoid-page;
+}
+
+
+// Discourage page breaks before standalone citations so they remain
+// with the preceding quotation or referenced content when possible.
+blockquote + cite {
+  break-before: avoid-page;
+}
+
+
+// Details & summary
+
+// Expose native disclosure contents by overriding their size, overflow
+// and content visibility restrictions where ::details-content is supported.
+details::details-content {
+  block-size: auto !important;
+  content-visibility: visible !important;
+  overflow: visible !important;
+}
+
+
+// Retain disclosure summaries as labels, remove their list markers and
+// discourage page breaks between summaries and their contents.
+summary {
+  break-after: avoid-page;
+  list-style: none;
+}
+
+
+// Remove the native disclosure marker in browsers that expose the
+// WebKit-specific details marker pseudo-element.
+summary::-webkit-details-marker {
+  display: none;
+}
+
+
+// Forms
+
+// Hide explicit form action controls that cannot be operated on paper,
+// while retaining fields and their displayed values.
+:is(
+  button[type="reset"],
+  button[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="submit"]
+) {
+  display: none !important;
+}
+
+
+// Provide visible border colors for form fields after the generic
+// background reset, excluding hidden inputs.
+:is(
+  input:not([type="hidden"]),
+  select,
+  textarea
+) {
+  border-color: #999;
+}
+
+
+// Allow fieldsets to shrink below their intrinsic minimum inline size
+// to help prevent overflow beyond the printable area.
+fieldset {
+  min-inline-size: 0;
+}
+
+
+// Discourage a page break after a legend so it stays with the fields
+// it identifies whenever possible.
+legend {
+  break-after: avoid-page;
+}
+
+
+// Media
+
+// Constrain images, SVGs and videos to the available inline space
+// to help prevent media from extending beyond the printable area.
+:is(img, svg, video) {
+  max-inline-size: 100% !important;
+}
+
+
+// Allow image height to adjust naturally when its width is constrained
+// so intrinsic proportions can be retained.
+img {
+  block-size: auto;
+}
+
+
+// Discourage page breaks within figures to keep media and captions
+// together when the figure fits on a page.
+figure {
+  break-inside: avoid-page;
+}
+
+
+// Discourage page breaks immediately before captions so they remain
+// with the preceding figure content whenever possible.
+figcaption {
+  break-before: avoid-page;
+}
+
+
+// Tables
+
+// Identify table headers as header groups so supporting print engines
+// can repeat column headings on subsequent pages.
+thead {
+  display: table-header-group;
+}
+
+
+// Identify table footers as footer groups so supporting print engines
+// can repeat footer information on subsequent pages.
+tfoot {
+  display: table-footer-group;
+}
+
+
+// Discourage page breaks within individual table rows while allowing
+// long tables to continue across multiple pages.
+tr {
+  break-inside: avoid-page;
+}
+
+
+// Allow long, otherwise unbreakable strings in table cells to wrap
+// to help prevent tables from exceeding the printable width.
+:is(th, td) {
+  overflow-wrap: anywhere;
+}
